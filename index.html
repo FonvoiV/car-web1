@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarRentRussia - Аренда автомобилей в России</title>
+    <style>
+        :root {
+            --primary-color: #0074c1;
+            --secondary-color: #ff5a00;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', Arial, sans-serif;
+        }
+        
+        body {
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-menu li {
+            margin-left: 20px;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            color: var(--primary-color);
+        }
+        
+        .auth-buttons button {
+            background: none;
+            border: 1px solid var(--primary-color);
+            padding: 8px 15px;
+            border-radius: 4px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+        
+        .auth-buttons .login {
+            color: var(--primary-color);
+        }
+        
+        .auth-buttons .register {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* Search form */
+        .search-section {
+            background: linear-gradient(rgba(0, 116, 193, 0.8), rgba(0, 116, 193, 0.8)), url('car-bg.jpg') center/cover;
+            padding: 40px 0;
+            color: white;
+        }
+        
+        .search-form {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px;
+        }
+        
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+            padding: 0 10px;
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-color);
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .search-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        /* Features section */
+        .features {
+            padding: 50px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .section-title h2 {
+            font-size: 32px;
+            color: var(--primary-color);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        /* Popular cars */
+        .popular-cars {
+            padding: 50px 0;
+            background-color: var(--light-gray);
+        }
+        
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .car-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .car-image {
+            height: 180px;
+            background-color: #ddd;
+            background-position: center;
+            background-size: cover;
+        }
+        
+        .car-info {
+            padding: 20px;
+        }
+        
+        .car-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .car-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #666;
+        }
+        
+        .car-price {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 20px;
+        }
+        
+        .rent-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 0;
+            border-radius: 4px;
+            width: 100%;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .slava-badge {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--secondary-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            z-index: 1000;
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slava-badge">Для Вячеслава</div>
+    
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">CarRentRussia</div>
+                <ul class="nav-menu">
+                    <li><a href="#">Главная</a></li>
+                    <li><a href="#">Аренда</a></li>
+                    <li><a href="#">Города</a></li>
+                    <li><a href="#">Тарифы</a></li>
+                    <li><a href="#">О нас</a></li>
+                    <li><a href="#">Контакты</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <button class="login">Войти</button>
+                    <button class="register">Регистрация</button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <section class="search-section">
+        <div class="container">
+            <h1>Аренда автомобилей по всей России</h1>
+            <p>Лучшие предложения от проверенных прокатных компаний</p>
+            
+            <div class="search-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Город получения</label>
+                        <select>
+                            <option>Москва</option>
+                            <option>Санкт-Петербург</option>
+                            <option>Казань</option>
+                            <option>Сочи</option>
+                            <option>Екатеринбург</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Дата и время получения</label>
+                        <input type="datetime-local">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Город возврата</label>
+                        <select>
+                            <option>Москва</option>
+                            <option>Санкт-Петербург</option>
+                            <option>Казань</option>
+                            <option>Сочи</option>
+                            <option>Екатеринбург</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Дата и время возврата</label>
+                        <input type="datetime-local">
+                    </div>
+                </div>
+                
+                <button class="search-btn">Найти автомобиль</button>
+            </div>
+        </div>
+    </section>
+    
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Почему выбирают нас</h2>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚗</div>
+                    <h3>Широкий выбор</h3>
+                    <p>Более 1000 автомобилей различных классов по всей России</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Лучшие цены</h3>
+                    <p>Гарантия лучшей цены при бронировании через наш сервис</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Полная страховка</h3>
+                    <p>Все автомобили застрахованы по программе КАСКО и ОСАГО</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Мобильное приложение</h3>
+                    <p>Удобное приложение для бронирования и управления арендой</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="popular-cars">
+        <div class="container">
+            <div class="section-title">
+                <h2>Популярные автомобили</h2>
+            </div>
+            
+            <div class="cars-grid">
+                <div class="car-card">
+                    <div class="car-image" style="background-image: url('https://via.placeholder.com/300x180');"></div>
+                    <div class="car-info">
+                        <h3 class="car-title">Kia Rio</h3>
+                        <div class="car-details">
+                            <span>Класс: Эконом</span>
+                            <span>5 мест</span>
+                        </div>
+                        <div class="car-price">от 1 500 ₽/сутки</div>
+                        <button class="rent-btn">Забронировать</button>
+                    </div>
+                </div>
+                
+                <div class="car-card">
+                    <div class="car-image" style="background-image: url('https://via.placeholder.com/300x180');"></div>
+                    <div class="car-info">
+                        <h3 class="car-title">Hyundai Creta</h3>
+                        <div class="car-details">
+                            <span>Класс: SUV</span>
+                            <span>5 мест</span>
+                        </div>
+                        <div class="car-price">от 2 500 ₽/сутки</div>
+                        <button class="rent-btn">Забронировать</button>
+                    </div>
+                </div>
+                
+                <div class="car-card">
+                    <div class="car-image" style="background-image: url('https://via.placeholder.com/300x180');"></div>
+                    <div class="car-info">
+                        <h3 class="car-title">BMW 5 series</h3>
+                        <div class="car-details">
+                            <span>Класс: Премиум</span>
+                            <span>5 мест</span>
+                        </div>
+                        <div class="car-price">от 6 000 ₽/сутки</div>
+                        <button class="rent-btn">Забронировать</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>CarRentRussia</h3>
+                    <p>Лучший сервис по аренде автомобилей в России</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>О компании</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">О нас</a></li>
+                        <li><a href="#">Контакты</a></li>
+                        <li><a href="#">Вакансии</a></li>
+                        <li><a href="#">Партнерство</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Помощь</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Частые вопросы</a></li>
+                        <li><a href="#">Условия аренды</a></li>
+                        <li><a href="#">Страхование</a></li>
+                        <li><a href="#">Поддержка</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        <li>Телефон: +7 (800) 123-45-67</li>
+                        <li>Email: info@carrentrussia.ru</li>
+                        <li>Адрес: Москва, ул. Примерная, 15</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 CarRentRussia. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
